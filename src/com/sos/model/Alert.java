@@ -31,11 +31,7 @@ public class Alert implements Identifiable, Jsonable {
         this(userId, emergency, location, description, message, System.currentTimeMillis(), deliveries, false);
     }
 
-<<<<<<< HEAD
-    /** Constructor 2: used when an old alert is loaded from the CSV file. */
-=======
     /** Constructor 2: used when an old alert is loaded from storage (database). */
->>>>>>> 811bce5 (jdbc added)
     public Alert(int userId, Emergency emergency, String location, String description,
                  String message, long createdAt, List<Delivery> deliveries, boolean resolved) {
         this.userId = userId;
