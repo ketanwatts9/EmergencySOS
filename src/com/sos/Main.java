@@ -3,9 +3,16 @@ package com.sos;
 import com.sos.exception.AppException;
 import com.sos.repository.AlertRepository;
 import com.sos.repository.ContactRepository;
+<<<<<<< HEAD
 import com.sos.repository.FileAlertRepository;
 import com.sos.repository.FileContactRepository;
 import com.sos.repository.FileUserRepository;
+=======
+import com.sos.repository.Database;
+import com.sos.repository.JdbcAlertRepository;
+import com.sos.repository.JdbcContactRepository;
+import com.sos.repository.JdbcUserRepository;
+>>>>>>> 811bce5 (jdbc added)
 import com.sos.repository.UserRepository;
 import com.sos.server.AlertHandler;
 import com.sos.server.AppServer;
@@ -31,10 +38,18 @@ public class Main {
             return;
         }
         try {
+<<<<<<< HEAD
             // 1. Repositories. Stage 2: replace these 3 lines with Jdbc repositories.
             UserRepository userRepo = new FileUserRepository("data/users.csv");
             ContactRepository contactRepo = new FileContactRepository("data/contacts.csv");
             AlertRepository alertRepo = new FileAlertRepository("data/alerts.csv");
+=======
+            // 1. Repositories (JDBC + MySQL)
+            Database.check();
+            UserRepository userRepo = new JdbcUserRepository();
+            ContactRepository contactRepo = new JdbcContactRepository();
+            AlertRepository alertRepo = new JdbcAlertRepository();
+>>>>>>> 811bce5 (jdbc added)
 
             // 2. Services
             SessionManager sessions = new SessionManager();
